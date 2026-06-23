@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Zammirah ❤️</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce4ec 0%, #f8e8ff 50%, #fce4ec 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== FLOATING HEARTS CANVAS ===== */
+        #hearts-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== MUSIC BUTTON (floating) ===== */
+        .music-btn {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(233, 30, 99, 0.2);
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            color: #4a1a33;
+            user-select: none;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.12);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 32px rgba(233, 30, 99, 0.18);
+        }
+
+        .music-btn.playing {
+            background: rgba(233, 30, 99, 0.12);
+            border-color: rgba(233, 30, 99, 0.3);
+            animation: pulseGlow 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(233, 30, 99, 0.02);
+            }
+        }
+
+        .music-btn .tooltip {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 400;
+            padding: 0.4rem 0.8rem;
+            border-radius: 1rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .music-btn:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            padding: 2.5rem 2rem 3rem;
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.6) inset, 0 0 40px rgba(233, 30, 99, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #e91e63;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e91e63, #9c27b0, #e91e63);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease-in-out infinite;
+            line-height: 1.2;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .header .heart-emoji {
+            display: inline-block;
+            animation: pulse 1.8s ease-in-out infinite;
+            font-size: 2.2rem;
+            margin-top: 0.2rem;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        .header p {
+            color: #6a1b4d;
+            font-size: 1rem;
+            font-weight: 300;
+            margin-top: 0.3rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== REASONS GRID ===== */
+        .reasons-section {
+            margin: 2rem 0 2.5rem;
+        }
+
+        .reasons-section .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ad1457;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            opacity: 0.6;
+            font-weight: 600;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        /* ===== FLIP CARD ===== */
+        .flip-card {
+            perspective: 800px;
+            height: 150px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(145deg, #ffffff, #fdf2f7);
+            border: 1px solid rgba(233, 30, 99, 0.12);
+        }
+
+        .flip-card-front .front-icon {
+            font-size: 2.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .flip-card-front .front-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #ad1457;
+            opacity: 0.6;
+        }
+
+        .flip-card-front .tap-hint {
+            font-size: 0.6rem;
+            color: #ad1457;
+            opacity: 0.3;
+            margin-top: 0.2rem;
+            font-weight: 300;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, #fce4ec, #f8e8ff);
+            border: 1px solid rgba(233, 30, 99, 0.15);
+        }
+
+        .flip-card-back .reason-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4a1a33;
+            line-height: 1.4;
+        }
+
+        .flip-card-back .reason-emoji {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* ===== HEIGHT SECTION ===== */
+        .height-section {
+            margin: 2rem 0 2.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid rgba(233, 30, 99, 0.08);
+        }
+
+        .height-section .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #4a1a33;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .height-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 3rem;
+            margin: 1.5rem 0;
+            height: 200px;
+            padding-bottom: 0.5rem;
+        }
+
+        .person {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 2.2rem;
+            transition: height 0.3s ease;
+        }
+
+        .person .label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4a1a33;
+            margin-top: 0.3rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 0.1rem 0.8rem;
+            border-radius: 1rem;
+        }
+
+        .person .bar {
+            width: 40px;
+            border-radius: 20px 20px 0 0;
+            transition: height 0.3s ease;
+            min-height: 20px;
+        }
+
+        .bar.me {
+            background: linear-gradient(180deg, #9c27b0, #e91e63);
+        }
+
+        .bar.her {
+            background: linear-gradient(180deg, #f06292, #f8bbd0);
+        }
+
+        .height-controls {
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .height-controls label {
+            font-weight: 500;
+            color: #4a1a33;
+            font-size: 0.95rem;
+        }
+
+        .height-controls input[type="range"] {
+            width: 80%;
+            max-width: 300px;
+            margin: 0.5rem auto;
+            display: block;
+            accent-color: #e91e63;
+        }
+
+        .height-gap-text {
+            font-size: 1.1rem;
+            color: #4a1a33;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .height-gap-text strong {
+            color: #e91e63;
+            font-weight: 700;
+        }
+
+        /* ===== LOVE METER ===== */
+        .love-meter-section {
+            margin: 2rem 0 1.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid rgba(233, 30, 99, 0.08);
+            text-align: center;
+        }
+
+        .love-meter-section h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #4a1a33;
+            margin-bottom: 1rem;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(233, 30, 99, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 0.5rem 0 1rem;
+            border: 1px solid rgba(233, 30, 99, 0.1);
+        }
+
+        #loveFill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f06292, #e91e63, #9c27b0);
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .kiss-btn {
+            font-family: 'Inter', sans-serif;
+            background: #e91e63;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(233, 30, 99, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .kiss-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px rgba(233, 30, 99, 0.35);
+        }
+
+        .kiss-btn:active {
+            transform: scale(0.95);
+        }
+
+        .kiss-counter {
+            display: block;
+            margin-top: 0.8rem;
+            color: #4a1a33;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .kiss-counter strong {
+            font-weight: 700;
+            color: #e91e63;
+        }
+
+        /* ===== SURPRISE BUTTON ===== */
+        .surprise-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .surprise-btn {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            border: none;
+            padding: 1rem 3.2rem;
+            border-radius: 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(233, 30, 99, 0.35);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 3rem;
+            background: linear-gradient(135deg, #ff6f91, #d81b60);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 36px rgba(233, 30, 99, 0.45);
+        }
+
+        .surprise-btn:hover::after {
+            opacity: 1;
+        }
+
+        .surprise-btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .surprise-btn .btn-icon {
+            position: relative;
+            z-index: 2;
+            font-size: 1.3rem;
+            transition: transform 0.4s ease;
+        }
+
+        .surprise-btn:hover .btn-icon {
+            transform: rotate(-12deg) scale(1.15);
+        }
+
+        .surprise-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ===== SURPRISE REVEAL ===== */
+        .surprise-reveal {
+            margin-top: 1.5rem;
+            padding: 0 0.5rem;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .surprise-reveal.open {
+            max-height: 600px;
+            opacity: 1;
+            padding-top: 1rem;
+        }
+
+        .surprise-card {
+            background: linear-gradient(145deg, #fff5f8, #fce4ec);
+            border-radius: 2rem;
+            padding: 2.2rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(233, 30, 99, 0.12);
+            box-shadow: 0 12px 40px rgba(233, 30, 99, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-card::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            font-size: 3rem;
+            opacity: 0.15;
+            transform: rotate(15deg);
+        }
+
+        .surprise-card .big-emoji {
+            font-size: 3.6rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .surprise-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #4a1a33;
+            margin-bottom: 0.5rem;
+        }
+
+        .surprise-card .message {
+            font-size: 1.05rem;
+            color: #4a1a33;
+            line-height: 1.7;
+            font-weight: 300;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .surprise-card .message strong {
+            font-weight: 600;
+            color: #e91e63;
+        }
+
+        /* ===== FLYING KISS (confetti style) ===== */
+        .flying-kiss {
+            position: fixed;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 2000;
+            animation: flyKiss 1.8s ease-out forwards;
+        }
+
+        @keyframes flyKiss {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(-20deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(60vw, -40vh) scale(1.8) rotate(40deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 1rem 2rem;
+                border-radius: 2rem;
+            }
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            .reasons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 0.8rem;
+            }
+            .flip-card {
+                height: 130px;
+            }
+            .height-chart {
+                gap: 1.5rem;
+                height: 150px;
+            }
+            .person .bar {
+                width: 30px;
+            }
+            .surprise-btn {
+                padding: 0.8rem 2rem;
+                font-size: 0.95rem;
+            }
+            .music-btn {
+                top: 1rem;
+                right: 1rem;
+                width: 44px;
+                height: 44px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .reasons-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .flip-card {
+                height: 110px;
+            }
+            .flip-card-back .reason-text {
+                font-size: 0.8rem;
+            }
+            .height-chart {
+                gap: 1rem;
+                height: 120px;
+            }
+            .person {
+                font-size: 1.6rem;
+            }
+            .person .bar {
+                width: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== FLOATING HEARTS CANVAS ===== -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- ===== CONFETTI CONTAINER ===== -->
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!-- ===== MUSIC BUTTON ===== -->
+    <button class="music-btn" id="musicBtn" aria-label="Toggle background music">
+        🎵
+        <span class="tooltip">play a love melody</span>
+    </button>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="subtitle">✦ a little something for you ✦</div>
+            <h1>For Zammirah ❤️</h1>
+            <div class="heart-emoji">💖</div>
+            <p>tap the cards &amp; discover why you're so special</p>
+        </header>
+
+        <!-- REASONS -->
+        <section class="reasons-section">
+            <div class="section-label">♡ reasons i smile ♡</div>
+            <div class="reasons-grid" id="reasonsGrid">
+                <!-- Cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- HEIGHT DIFFERENCE -->
+        <section class="height-section">
+            <div class="section-title">📏 The Height Difference</div>
+            <div class="height-chart" id="heightChart">
+                <div class="person">
+                    <span>🧑</span>
+                    <div class="bar me" id="meBar" style="height: 160px;"></div>
+                    <span class="label">Me</span>
+                </div>
+                <div class="person">
+                    <span>👩</span>
+                    <div class="bar her" id="herBar" style="height: 110px;"></div>
+                    <span class="label">Zammirah</span>
+                </div>
+            </div>
+            <div class="height-controls">
+                <label>Adjust my height: <span id="myHeightDisplay">185</span> cm</label>
+                <input type="range" id="heightSlider" min="165" max="200" value="185" step="1">
+                <div class="height-gap-text" id="heightGapText">
+                    Zammirah is <strong>30</strong> cm shorter than me! 😍<br>
+                    <span style="font-size:0.9rem; opacity:0.7;">(Perfect for forehead kisses 😘)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOVE METER & KISSES -->
+        <section class="love-meter-section">
+            <h3>💋 Love Meter</h3>
+            <div class="meter-bar">
+                <div id="loveFill" style="width: 0%;"></div>
+            </div>
+            <button class="kiss-btn" id="kissBtn">💋 Send a flying kiss</button>
+            <span class="kiss-counter">Kisses sent: <strong id="kissCount">0</strong></span>
+        </section>
+
+        <!-- SURPRISE BUTTON -->
+        <div class="surprise-wrapper">
+            <button class="surprise-btn" id="surpriseBtn">
+                <span class="btn-icon">🎁</span>
+                <span>open your surprise</span>
+            </button>
+        </div>
+
+        <!-- SURPRISE REVEAL -->
+        <div class="surprise-reveal" id="surpriseReveal">
+            <div class="surprise-card">
+                <span class="big-emoji">💖</span>
+                <h3>You're my favorite person, Zammirah.</h3>
+                <p class="message">
+                    Every day with you feels like a dream.
+                    I love your laugh, your kindness, and the way you
+                    make everything better just by being you.
+                    <br /><br />
+                    <strong>I love you. ❤️</strong>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. FLOATING HEARTS (Canvas)
+        // ============================================================
+        (function initHearts() {
+            const canvas = document.getElementById('hearts-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H;
+            const hearts = [];
+            const MAX_HEARTS = 32;
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Heart {
+                constructor() {
+                    this.reset();
+                    this.y = Math.random() * H;
+                }
+                reset() {
+                    this.x = Math.random() * W;
+                    this.y = -10;
+                    this.size = 8 + Math.random() * 18;
+                    this.speed = 0.3 + Math.random() * 0.7;
+                    this.wobble = 0.3 + Math.random() * 0.6;
+                    this.wobbleSpeed = 0.01 + Math.random() * 0.02;
+                    this.phase = Math.random() * Math.PI * 2;
+                    this.opacity = 0.2 + Math.random() * 0.35;
+                    const colors = [
+                        'rgba(233,30,99,',
+                        'rgba(156,39,176,',
+                        'rgba(244,67,54,',
+                        'rgba(255,138,101,',
+                    ];
+                    this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+                }
+
+                update() {
+                    this.y += this.speed;
+                    this.x += Math.sin(this.phase) * this.wobble;
+                    this.phase += this.wobbleSpeed;
+                    if (this.y > H + 20) this.reset();
+                }
+
+                draw(ctx) {
+                    const s = this.size;
+                    const cx = this.x;
+                    const cy = this.y;
+                    ctx.save();
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = this.colorBase + this.opacity + ')';
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy + s * 0.3);
+                    ctx.bezierCurveTo(
+                        cx - s * 0.5, cy - s * 0.3,
+                        cx - s * 0.8, cy + s * 0.2,
+                        cx, cy + s * 0.8
+                    );
+                    ctx.bezierCurveTo(
+                        cx + s * 0.8, cy + s * 0.2,
+                        cx + s * 0.5, cy - s * 0.3,
+                        cx, cy + s * 0.3
+                    );
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < MAX_HEARTS; i++) {
+                hearts.push(new Heart());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, W, H);
+                hearts.forEach(h => {
+                    h.update();
+                    h.draw(ctx);
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ============================================================
+        // 2. REASONS (personalized for Zammirah)
+        // ============================================================
+        const reasons = [{
+            icon: '😊',
+            text: 'Your cute smile'
+        }, {
+            icon: '😂',
+            text: 'Your contagious laugh'
+        }, {
+            icon: '👀',
+            text: 'Your beautiful eyes'
+        }, {
+            icon: '🫂',
+            text: 'Your warm hugs'
+        }, {
+            icon: '🧠',
+            text: 'Your brilliant mind'
+        }, {
+            icon: '☀️',
+            text: 'You light up my day'
+        }, ];
+
+        const grid = document.getElementById('reasonsGrid');
+
+        reasons.forEach((reason, index) => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            const inner = document.createElement('div');
+            inner.className = 'flip-card-inner';
+
+            const front = document.createElement('div');
+            front.className = 'flip-card-front';
+            front.innerHTML = `
+                <span class="front-icon">${reason.icon}</span>
+                <span class="front-label">reason ${index + 1}</span>
+                <span class="tap-hint">tap to reveal</span>
+              `;
+
+            const back = document.createElement('div');
+            back.className = 'flip-card-back';
+            back.innerHTML = `
+                <span class="reason-emoji">${reason.icon}</span>
+                <span class="reason-text">${reason.text}</span>
+              `;
+
+            inner.appendChild(front);
+            inner.appendChild(back);
+            card.appendChild(inner);
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+            grid.appendChild(card);
+        });
+
+        // ============================================================
+        // 3. HEIGHT SLIDER
+        // ============================================================
+        const slider = document.getElementById('heightSlider');
+        const myHeightDisplay = document.getElementById('myHeightDisplay');
+        const gapText = document.getElementById('heightGapText');
+        const meBar = document.getElementById('meBar');
+        const herBar = document.getElementById('herBar');
+        const HER_HEIGHT = 155; // Zammirah's fixed height in cm
+
+        // Base bar heights (px) for visual representation
+        const BASE_ME = 160;
+        const BASE_HER = 110;
+
+        function updateHeight() {
+            const myHeight = parseInt(slider.value);
+            const diff = myHeight - HER_HEIGHT;
+            myHeightDisplay.textContent = myHeight;
+
+            // Update bars proportionally
+            const mePx = Math.max(40, BASE_ME + (myHeight - 185) * 1.2);
+            const herPx = Math.max(40, BASE_HER);
+            meBar.style.height = mePx + 'px';
+            herBar.style.height = herPx + 'px';
+
+            let text = `Zammirah is <strong>${diff}</strong> cm shorter than me! 😍`;
+            if (diff < 0) text = `Wait, I'm shorter than Zammirah?! 😱`; // safety
+            if (diff === 0) text = `We're the same height! Perfect for staring into your eyes 👀`;
+            gapText.innerHTML = text + `<br><span style="font-size:0.9rem; opacity:0.7;">(Perfect for forehead kisses 😘)</span>`;
+        }
+
+        slider.addEventListener('input', updateHeight);
+        updateHeight();
+
+        // ============================================================
+        // 4. LOVE METER & FLYING KISSES
+        // ============================================================
+        let kissCount = 0;
+        const loveFill = document.getElementById('loveFill');
+        const kissCountDisplay = document.getElementById('kissCount');
+        const kissBtn = document.getElementById('kissBtn');
+
+        function sendKiss() {
+            kissCount++;
+            const percentage = Math.min(100, kissCount * 5); // 5% per kiss, max 100%
+            loveFill.style.width = percentage + '%';
+            kissCountDisplay.textContent = kissCount;
+
+            // Flying kiss emoji
+            const kiss = document.createElement('div');
+            kiss.className = 'flying-kiss';
+            kiss.textContent = '💋';
+            // Random start position on the left
+            const startY = 20 + Math.random() * 70;
+            kiss.style.left = '0px';
+            kiss.style.top = startY + 'vh';
+            document.body.appendChild(kiss);
+
+            // Remove after animation
+            setTimeout(() => {
+                if (kiss.parentNode) kiss.remove();
+            }, 2000);
+
+            // Confetti burst every 5 kisses
+            if (kissCount % 5 === 0) {
+                launchConfetti(40);
+            }
+        }
+
+        kissBtn.addEventListener('click', sendKiss);
+
+        // ============================================================
+        // 5. SURPRISE BUTTON + CONFETTI
+        // ============================================================
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseReveal = document.getElementById('surpriseReveal');
+        const confettiContainer = document.getElementById('confetti-container');
+        let surpriseOpen = false;
+
+        surpriseBtn.addEventListener('click', () => {
+            surpriseOpen = !surpriseOpen;
+            surpriseReveal.classList.toggle('open', surpriseOpen);
+
+            const icon = surpriseBtn.querySelector('.btn-icon');
+            const label = surpriseBtn.querySelector('span:last-child');
+            if (surpriseOpen) {
+                icon.textContent = '💝';
+                label.textContent = 'close surprise';
+                launchConfetti(80);
+            } else {
+                icon.textContent = '🎁';
+                label.textContent = 'open your surprise';
+            }
+        });
+
+        // ============================================================
+        // 6. CONFETTI (reusable)
+        // ============================================================
+        function launchConfetti(pieceCount = 80) {
+            const colors = ['#e91e63', '#9c27b0', '#ff6f91', '#f06292', '#ce93d8', '#f8bbd0', '#ffab91', '#ffcc02'];
+            for (let i = 0; i < pieceCount; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                const size = 6 + Math.random() * 10;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const duration = 2 + Math.random() * 2.5;
+                const delay = Math.random() * 1.2;
+                const shape = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.cssText = `
+                    left: ${left}%;
+                    width: ${size}px;
+                    height: ${size * (0.6 + Math.random() * 0.8)}px;
+                    background: ${color};
+                    border-radius: ${shape};
+                    animation-duration: ${duration}s;
+                    animation-delay: ${delay}s;
+                    transform: rotate(${Math.random() * 360}deg);
+                  `;
+                confettiContainer.appendChild(el);
+                setTimeout(() => {
+                    if (el.parentNode) el.remove();
+                }, (duration + delay) * 1000 + 100);
+            }
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        // ============================================================
+        // 7. MUSIC (Web Audio)
+        // ============================================================
+        (function initMusic() {
+            const musicBtn = document.getElementById('musicBtn');
+            let audioCtx = null;
+            let isPlaying = false;
+            let timeoutId = null;
+
+            const chords = [
+                { notes: ['C4', 'E4', 'G4'] },
+                { notes: ['G4', 'B4', 'D5'] },
+                { notes: ['A4', 'C5', 'E5'] },
+                { notes: ['F4', 'A4', 'C5'] }
+            ];
+
+            let currentChordIndex = 0;
+            let arpeggioStep = 0;
+            const arpeggioPattern = [0, 1, 2, 1];
+
+            function getFrequency(note) {
+                const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+                const octave = parseInt(note.slice(-1));
+                const noteName = note.slice(0, -1);
+                const semitone = notes.indexOf(noteName);
+                if (semitone === -1) return 440;
+                return 440 * Math.pow(2, (semitone - 9) / 12 + (octave - 4));
+            }
+
+            function playNote(freq, startTime, duration) {
+                if (!audioCtx) return;
+                try {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.12, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (_) {}
+            }
+
+            function scheduleNextNote() {
+                if (!isPlaying || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const chord = chords[currentChordIndex];
+                const noteIndex = arpeggioPattern[arpeggioStep];
+                const freq = getFrequency(chord.notes[noteIndex]);
+                playNote(freq, now, 0.45);
+
+                arpeggioStep = (arpeggioStep + 1) % arpeggioPattern.length;
+                if (arpeggioStep === 0) {
+                    currentChordIndex = (currentChordIndex + 1) % chords.length;
+                }
+                timeoutId = setTimeout(scheduleNextNote, 500);
+            }
+
+            function toggleMusic() {
+                if (isPlaying) {
+                    isPlaying = false;
+                    if (timeoutId) { clearTimeout(timeoutId);
+                        timeoutId = null; }
+                    if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(() => {});
+                    musicBtn.classList.remove('playing');
+                    musicBtn.innerHTML = '🎵<span class="tooltip">play a love melody</span>';
+                    return;
+                }
+
+                try {
+                    if (!audioCtx) audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                    currentChordIndex = 0;
+                    arpeggioStep = 0;
+                    isPlaying = true;
+                    musicBtn.classList.add('playing');
+                    musicBtn.innerHTML = '🔊<span class="tooltip">stop music</span>';
+                    if (timeoutId) clearTimeout(timeoutId);
+                    setTimeout(scheduleNextNote, 100);
+                } catch (e) {
+                    isPlaying = false;
+                    musicBtn.classList.remove('playing');
+                    musicBtn.innerHTML = '🎵<span class="tooltip">audio unavailable</span>';
+                }
+            }
+
+            musicBtn.addEventListener('click', toggleMusic);
+            window.addEventListener('beforeunload', () => {
+                if (timeoutId) clearTimeout(timeoutId);
+                if (audioCtx && audioCtx.state !== 'closed') audioCtx.close().catch(() => {});
+            });
+        })();
+
+        // ============================================================
+        // 8. AUTO-FLIP FIRST CARD
+        // ============================================================
+        setTimeout(() => {
+            const firstCard = grid.querySelector('.flip-card');
+            if (firstCard) {
+                firstCard.classList.add('flipped');
+                setTimeout(() => firstCard.classList.remove('flipped'), 2200);
+            }
+        }, 600);
+
+        console.log('❤️ Made with love for Zammirah.');
+    </script>
+
+</body>
+</html>
